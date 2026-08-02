@@ -1,0 +1,38 @@
+class Solution {
+    public int maxProfit(int[] prices) {
+
+        int mxProfit = 0;
+        int minValue = Integer.MAX_VALUE;
+        int n = prices.length;
+
+        for(int price : prices){
+
+            if(price<minValue){
+                minValue = price;
+            }
+
+            int profit = price - minValue;
+
+            if(profit>mxProfit){
+                mxProfit = profit;
+
+            }
+        }
+
+        // for(int i=0;i<n;i++){
+        //     for(int j=i;j<n;j++){
+        //         if(prices[j]<prices[i]){
+        //             break;
+        //         }else{
+        //             if(prices[j]-prices[i]>mxProfit){
+        //                 mxProfit = prices[j]-prices[i];
+        //             }
+        //         }
+        //     }
+
+        // }
+
+        return mxProfit;
+        
+    }
+}
