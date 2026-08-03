@@ -1,0 +1,49 @@
+class Solution {
+    public boolean isAnagram(String s, String t) {
+
+        HashMap<Character,Integer> mp = new HashMap<Character,Integer>();
+
+        if(s.length() != t.length()) return false;
+        int [] freq = new int[26];
+        int n = s.length();
+
+        for(int i=0;i<n;i++){
+            int ch = s.charAt(i);
+            freq[s.charAt(i)-'a']++;
+            freq[t.charAt(i)- 'a']--;
+        }
+
+        for(int c :freq){
+            if(c!=0) return false;
+        }
+
+        return true;
+
+
+
+        // int m = s.length();
+        // int n = t.length();
+
+        // for(int i=0;i<m;i++){
+        //     char ch =s.charAt(i);
+        //     mp.put(ch,mp.getOrDefault(ch,0)+1);
+        // }
+
+        //  for(int i=0;i<n;i++){
+        //     char ch =t.charAt(i);
+        //     if (!mp.containsKey(ch)) {
+        //         return false;
+        //     }
+
+        //     mp.put(ch, mp.get(ch) - 1);
+
+        //     if (mp.get(ch) == 0) {
+        //         mp.remove(ch);
+        //     }
+        // }
+
+        // return mp.isEmpty();
+
+        
+    }
+}
